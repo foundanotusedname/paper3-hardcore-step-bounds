@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the preprint and its accompanying verification code."
+title: "Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation"
+authors:
+  - family-names: foundanotusedname
+repository-code: https://github.com/foundanotusedname/paper3-hardcore-step-bounds
+version: "1.0.0"
+date-released: 2026-12-16
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - "point processes"
+  - "hard-core pair correlation"
+  - "realizability"
+  - "Lean 4"
+  - "integer certificates"
