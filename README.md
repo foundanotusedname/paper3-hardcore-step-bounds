@@ -1,6 +1,10 @@
 # Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation
 
-**Preprint revision · December 2026**
+**Preprint archive · v2.0.0**
+
+The shared Two-Point Realizability repository hosts the maintained manuscript and Lean project. This repository archives individual releases for the paper's Zenodo record.
+
+[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/hardcore-step-bounds) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394)
 
 [Read the PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md) · [Integer certificate](scripts/strictA.json)
 
@@ -58,12 +62,10 @@ tectonic --untrusted main.tex
 
 Tectonic may fetch standard TeX resources on a first build. For TeX Live, run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice. In Overleaf upload both files from `paper/` ending in `.tex` and `.bib`, set `main.tex` as the main document and use pdfLaTeX. The bibliography style is standard `plain`.
 
-## Citation and release
+## Citation and license
 
-The citation file and tag below identify the prior v1.0.0 release. Cite the repository and the revision commit when referring to this draft.
+> foundanotusedname (2026). *Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation*. Preprint, version 2.0.0.
 
-> foundanotusedname (2026). *Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation*. [Version 1.0.0](https://github.com/foundanotusedname/paper3-hardcore-step-bounds/releases/tag/v1.0.0). [GitHub repository](https://github.com/foundanotusedname/paper3-hardcore-step-bounds).
+[Tagged paper archive](https://github.com/foundanotusedname/paper3-hardcore-step-bounds/releases/tag/v2.0.0) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394) · [Citation metadata](CITATION.cff)
 
-See [CITATION.cff](CITATION.cff) for machine-readable citation information and [.zenodo.json](.zenodo.json) for the preprint metadata. The Git revision contains the manuscript, the finite checks, and the complete source dependencies for its indexed Lean declarations.
-
-The [license](LICENSE) covers code under MIT and the manuscript under CC BY 4.0.
+The manuscript uses CC BY 4.0, and the code uses MIT. [License](LICENSE)

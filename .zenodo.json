@@ -1,6 +1,6 @@
 {
   "title": "Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "foundanotusedname"
@@ -9,5 +9,13 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "cc-by-4.0",
-  "description": "<p>We construct stationary hard-core point processes with exact step pair correlations in every dimension. We compare the resulting lower bound with the optimized cluster criterion, identify the asymptotic optimum within an independent blocking class, and give an integer certificate for a strict upper bound on the line.</p><p><strong>AI-assisted research disclosure.</strong> Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.</p><p>The preprint is licensed under CC BY 4.0. The accompanying Lean and Python code is licensed under the MIT License.</p>"
+  "description": "<p>We construct Poisson blocking processes with exact hard-core step pair correlation and give all-dimensional lower bounds, the asymptotic optimum inside the blocking class, and an unrestricted upper bound on the line.</p><p>This version includes the complete Lean 4.19.0 and Mathlib4 v4.19.0 proof dependencies for the indexed theorems and proposition. The current sources are maintained in <a href=\"https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds\">the research repository</a>.</p><p><strong>AI-assisted research disclosure.</strong> Large language model agents under the author's direction assisted with mathematical exploration, proof drafting, literature auditing, manuscript revision, and generation of Lean and Python code.</p><p>The manuscript is licensed under CC BY 4.0. The accompanying code uses the MIT license.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/formalization",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
 }
