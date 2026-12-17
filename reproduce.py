@@ -8,7 +8,7 @@ import zipfile
 base = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--bin", type=Path, help="directory containing lean and lake 4.19.0")
-parser.add_argument("--package", action="store_true", help="refresh release_v1.zip after verification")
+parser.add_argument("--package", action="store_true", help="write manuscript_revision.zip after the finite checks")
 args = parser.parse_args()
 
 python = [sys.executable, "-X", "utf8", "-B"]
@@ -26,8 +26,15 @@ if args.package:
     ]
     names.extend("lean/TwoPoint/" + n + ".lean" for n in
                  ("Law", "OrderA", "BandA", "LineA", "EuclidA"))
-    payload = {name: (base/name).read_bytes() for name in sorted(names)}
-    target = base / "release_v1.zip"
+    formalization = base / "formalization"
+    names.extend("formalization/" + name for name in (
+        ".gitattributes", "README.md", "lakefile.toml", "lake-manifest.json",
+        "lean-toolchain", "proof-index.json", "Pilot.lean",
+    ))
+    names.extend(path.relative_to(base).as_posix()
+                 for path in (formalization / "Pilot").rglob("*.lean"))
+    payload = {name: (base / name).read_bytes() for name in sorted(names)}
+    target = base / "manuscript_revision.zip"
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for name, data in payload.items():
             item = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))

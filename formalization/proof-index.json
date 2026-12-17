@@ -1,0 +1,605 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "mathlibRevision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "baseManuscript": {
+    "tag": "v1.0.0",
+    "commit": "7aece42ec1beaced0b3192862f71e0bfd4627b4a",
+    "pathInOriginalReleaseIndex": "../releases/paper3-hardcore-step-bounds/paper/main.tex",
+    "sha256": "97f9ec30b09c0ff934b910f0e07f98a9c34ce6625b20e511b0337f5e7b26d183"
+  },
+  "sourceAudit": {
+    "snapshot": "selection_densityend17_0_build",
+    "command": "lake build Pilot.Full",
+    "completedAt": "2026-12-17T21:59:05+08:00",
+    "exitCode": 0,
+    "warnings": 0,
+    "fullEntryPointSha256": "10132ad05caff9e8b234b2970cf86da0b646610d1931451dfd7ac4eb481d418b",
+    "buildRecordSha256": "141557aa0babcc7c78ee29143946285e39771db1278905eda7085f809ce60a2c",
+    "releaseIndexSha256": "eac3c0140f03d317565bf88a140424f92371be2193c02f344f317d522888ad3a",
+    "auditReportSha256": "081dd5f5bd5360aa23b6671e8192bf890a3d58b38fa99403289b95272fe12ba4",
+    "kernelAuditSha256": "be0093b6d76311333dea0a3d80b25ed97ff378fb6005cc53237323ef67cc54ef",
+    "combinedProofModules": 1223,
+    "combinedRecursiveTheoremCount": 8968,
+    "combinedRecursiveAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "claims": {
+    "3/thm:lower": {
+      "paper": "3",
+      "line": 97,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Construction]\\label{thm:lower}\nSuppose $0<H,r\\le1$. If\n\\begin{equation}\\label{eq:budget}\n r+m(H)(1-A_dr^2)\\le1 ,\n\\end{equation}\nthen \\eqref{eq:step} has an isotropic realization with $\\eta=Hr$.\nOne can take $r=R(m(H),A_d)$. In particular,\n\\[\n \\eta_d^*\\ge0.52536\\quad(d\\ge1),\\qquad\n \\eta_2^*\\ge0.63358,\\qquad \\eta_3^*\\ge0.60371 .\n\\]\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.Construction.construction",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 113,
+          "printLine": 157,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        },
+        {
+          "name": "Paper3.Construction.root_realization",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 126,
+          "printLine": 158,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        },
+        {
+          "name": "Paper3.Construction.lower_bounds",
+          "file": "Pilot/Paper3Full/Construction.lean",
+          "line": 144,
+          "printLine": 160,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4"
+        }
+      ]
+    },
+    "3/prop:fps": {
+      "paper": "3",
+      "line": 120,
+      "kind": "proposition",
+      "text": "\\begin{proposition}[Comparison of sufficient criteria]\\label{prop:fps}\nFor all $d\\ge2$,\n\\[\n L_d^{\\FPS}\\le\\frac{1}{1+\\sqrt{2q_d}}\n \\le\\frac{1}{1+\\sqrt{3\\sqrt3/(2\\pi)}}<0.524<0.52536 .\n\\]\nMoreover $L_d^{\\FPS}\\to 1/e$. These upper bounds concern the output of\n\\eqref{eq:fps} alone. They impose no upper bound on the true critical\ndensity of Shearer's process or on $\\eta_d^*$.\n\\end{proposition}",
+      "proofs": [
+        {
+          "name": "Paper3.FPSProbability.fps_comparison",
+          "file": "Pilot/Paper3Full/FPSTheorem.lean",
+          "line": 22,
+          "printLine": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "948e75144e8f1bf6056404e05f85ceaf5e4e75cbcd877b25dc5d7076f7652ae3"
+        }
+      ]
+    },
+    "3/thm:model": {
+      "paper": "3",
+      "line": 147,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Optimal asymptotics in $\\clM_d$]\\label{thm:model}\nThe restricted optimum satisfies\n\\[\n P_d\\le U_d\\le P_d+\\frac{7\\kappa^d}{8(1-A_d)},\\qquad\n U_d\\le A_d+(1-A_d)e^{-1/2}.\n\\]\nLet $x_0$ be the unique root in $(0,1)$ of\n$1-x^2+2x(2-x)\\log x=0$, and write $H_0=1-x_0$, $m_0=m(H_0)$\nand $c_*=H_0(1-m_0)$. As $d\\to\\infty$,\n\\begin{align*}\n U_d&=c_*+H_0m_0(1-m_0)^2 A_d+O(\\kappa^d),\\\\\n A_d&\\sim \\frac{3\\sqrt3}{\\sqrt{2\\pi d}}\\left(\\frac{\\sqrt3}{2}\\right)^d,\n \\qquad 0.5253752166<c_*<0.5253752167 .\n\\end{align*}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.ModelCriterion.criterion",
+          "file": "Pilot/Paper3Full/ModelCriterion.lean",
+          "line": 47,
+          "printLine": 126,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "fcf6388c7850106b5406e8931642c6e8dedea41fc05e628ef134b9796534a5d9"
+        },
+        {
+          "name": "Paper3.ModelTheorem.model",
+          "file": "Pilot/Paper3Full/ModelTheorem.lean",
+          "line": 73,
+          "printLine": 90,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "7ace9f2137952289c70b28f9e8916b36b03d258dbc8db1dcfe466c86f43aa16d"
+        }
+      ]
+    },
+    "3/thm:line": {
+      "paper": "3",
+      "line": 167,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Uniform obstruction on the line]\\label{thm:line}\nPut\n\\[\n P(\\delta)=73150\\delta^2+14020\\delta-50,\\qquad\n \\delta_*=\\frac{100}{14020+\\sqrt{14020^2+4\\cdot73150\\cdot50}} .\n\\]\nOver all stationary simple point processes satisfying \\eqref{eq:step},\n\\[\n \\rho_*\\le\\frac{1-\\delta_*}{2}<0.498248833196225,\\qquad\n \\eta_1^*\\le 1-\\delta_*<0.99649766639245 .\n\\]\nFor every $N\\ge66$, even a law on $N$ consecutive bins of width $1/3$\nwith just the prescribed first and second moments must obey\n\\begin{equation}\\label{eq:finite}\n N P(\\delta)+21630(1-\\delta)^2\\ge0,\\qquad \\delta=1-2\\rho .\n\\end{equation}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper3.PointProcessLine.uniform_obstruction",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 202,
+          "printLine": 257,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.finite_moments",
+          "file": "Pilot/Paper3Full/FiniteWindow.lean",
+          "line": 10,
+          "printLine": 51,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "a670c68b3b0c1b6fbed131f1232a7f7a160da0aa541efeb3d7e306f43e1546d5"
+        },
+        {
+          "name": "Paper3.PointProcessLine.finite_certificate",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 228,
+          "printLine": 259,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.supremum",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 209,
+          "printLine": 258,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.PointProcessLine.normalized_supremum",
+          "file": "Pilot/Paper3Full/PointProcessLine.lean",
+          "line": 238,
+          "printLine": 260,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4"
+        },
+        {
+          "name": "Paper3.LineBridge.etaStar_one",
+          "file": "Pilot/Paper3Full/LineBridge.lean",
+          "line": 277,
+          "printLine": 307,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "eead050dd6bf8dc29a4509c795445d3762fac0a76b64887b536c18476bfb90b5"
+        }
+      ]
+    }
+  },
+  "modules": {
+    "Pilot/Analysis/FPSLimit.lean": {
+      "sha256": "2a1b122f0b15ea4a2557376fc1fa92e3b244eec94872c95ae912d33b0c506f82",
+      "lines": 114,
+      "axiomPrints": 6
+    },
+    "Pilot/Analysis/FPSProbability.lean": {
+      "sha256": "7af80915fe449f26d677828f77a2ef4349af00fb6ad5e7e7d2e3803f0c5bc463",
+      "lines": 377,
+      "axiomPrints": 23
+    },
+    "Pilot/Paper3/FPSCompare.lean": {
+      "sha256": "a844d7202645e0d5d726cd5810b88237c9d11409a99b85d5833ae37ac634f383",
+      "lines": 284,
+      "axiomPrints": 21
+    },
+    "Pilot/Paper3/GhostLower.lean": {
+      "sha256": "0429e9a10ca1d98ac6520f80061a60d9ae4604b869853a7b7d8171850a198e3a",
+      "lines": 484,
+      "axiomPrints": 27
+    },
+    "Pilot/Paper3/Line1D.lean": {
+      "sha256": "06f61fb8e3fcb3e9bb87402e40a865c38fd3f7ed13d0eadd0cc89b7a72c0f6bf",
+      "lines": 1009,
+      "axiomPrints": 61
+    },
+    "Pilot/Paper3Full/BallSlice.lean": {
+      "sha256": "041c3adad50af1b79d36042ad576e16aff0d33ae33e52d0f601e8f4213e6e5ac",
+      "lines": 310,
+      "axiomPrints": 23
+    },
+    "Pilot/Paper3Full/Construction.lean": {
+      "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4",
+      "lines": 162,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/FPSTheorem.lean": {
+      "sha256": "948e75144e8f1bf6056404e05f85ceaf5e4e75cbcd877b25dc5d7076f7652ae3",
+      "lines": 42,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/FiniteWindow.lean": {
+      "sha256": "a670c68b3b0c1b6fbed131f1232a7f7a160da0aa541efeb3d7e306f43e1546d5",
+      "lines": 53,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/GhostOverlap.lean": {
+      "sha256": "2deaeca116d9820aa782cc4077eddc42d731fd4050b88161b1379114297a8d0a",
+      "lines": 389,
+      "axiomPrints": 38
+    },
+    "Pilot/Paper3Full/LineBridge.lean": {
+      "sha256": "eead050dd6bf8dc29a4509c795445d3762fac0a76b64887b536c18476bfb90b5",
+      "lines": 309,
+      "axiomPrints": 24
+    },
+    "Pilot/Paper3Full/LowerConstants.lean": {
+      "sha256": "b975b71606d03dc1b59bbd74d33edfd7b421f9e07e711788eb9c54bd6aa20d29",
+      "lines": 114,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper3Full/ModelBallScale.lean": {
+      "sha256": "8c86519e73c8f57f98aa45b7b74f32507586446687029bc55078c33061738b68",
+      "lines": 84,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/ModelCapEnergy.lean": {
+      "sha256": "6bcb9e79abce0bbf5210933eaf1974ace18e48b18c1e9a6060b65c2dfd5f1d66",
+      "lines": 128,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/ModelCriterion.lean": {
+      "sha256": "fcf6388c7850106b5406e8931642c6e8dedea41fc05e628ef134b9796534a5d9",
+      "lines": 136,
+      "axiomPrints": 14
+    },
+    "Pilot/Paper3Full/ModelDominated.lean": {
+      "sha256": "a64f96e3c7dd04d749c6fb82296d820e3b47d973a17c456d8d8ac02fa6f461b6",
+      "lines": 251,
+      "axiomPrints": 18
+    },
+    "Pilot/Paper3Full/ModelEarly.lean": {
+      "sha256": "7ec1877c095b8e430aa71827ba0010060af610d75c86c9a66bd641e6489ee8eb",
+      "lines": 119,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/ModelError.lean": {
+      "sha256": "39ca53e92807fb217154ce45041d40ce382ea08999fa1a382be0b4919c120258",
+      "lines": 62,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/ModelIntegrated.lean": {
+      "sha256": "3099d81dbb7d4d50ad62327b2bcb023612a5f9874a97edbf30cc1d4ee8d723b8",
+      "lines": 101,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/ModelLens.lean": {
+      "sha256": "8631ee22b74627cf9e0ac4e37db77b74c3fc4611e48029bdcea19bf32ee17ccd",
+      "lines": 147,
+      "axiomPrints": 13
+    },
+    "Pilot/Paper3Full/ModelOptimum.lean": {
+      "sha256": "fca0acb5a6f8b453f1b2ad3a4983f8cb2c37ca04148b90d43f17df985016e27c",
+      "lines": 329,
+      "axiomPrints": 30
+    },
+    "Pilot/Paper3Full/ModelPacking.lean": {
+      "sha256": "885a972a7b235c14bfe15c77c7d360fbdc6af90da2e4e108d15b241cef8e28c9",
+      "lines": 54,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/ModelRadial.lean": {
+      "sha256": "63bf297fbccc5bf6dba5c79d0ddf70173661b4330122ee9324dea3d6de0e7dae",
+      "lines": 412,
+      "axiomPrints": 30
+    },
+    "Pilot/Paper3Full/ModelResponse.lean": {
+      "sha256": "456aac5b58a306b74313ebfa66a13286c5eb239c35c80b6fe09a83bb7228cea0",
+      "lines": 135,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper3Full/ModelScalar.lean": {
+      "sha256": "346d5ae3d3f60179cc3db906952060e9b8d796d9a1e78baf5692c39455250870",
+      "lines": 80,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/ModelSuffices.lean": {
+      "sha256": "2e57b21e5c8124dde219b1b4ca168782db6b41dbd6eee4948137bf7f43b401ca",
+      "lines": 166,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/ModelTheorem.lean": {
+      "sha256": "7ace9f2137952289c70b28f9e8916b36b03d258dbc8db1dcfe466c86f43aa16d",
+      "lines": 92,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/ModelTriple.lean": {
+      "sha256": "bab07cb25fe5577cf8579cdce870aa0c067c0df2a6f25ed92d9972804c9cad29",
+      "lines": 109,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/OptimizedExpansion.lean": {
+      "sha256": "b72639965253a1d6084c304da08e3d3bac3f82352d950b12265408aaf096342e",
+      "lines": 591,
+      "axiomPrints": 37
+    },
+    "Pilot/Paper3Full/OverlapBudget.lean": {
+      "sha256": "e1be9d737f1c3df3eca7081e49ae38551300f8ff65826ff58c9be184dbd573d6",
+      "lines": 139,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PointProcessLine.lean": {
+      "sha256": "cf6c7957d9ffce546bfdb7eb81013f7e98bd659a6c54f247ba59092b6cba55c4",
+      "lines": 261,
+      "axiomPrints": 13
+    },
+    "Pilot/Paper3Full/PoissonBits.lean": {
+      "sha256": "c416c302c7366524bc0bf2d91030c8999cc15f0277c2d51d19e46e4b83e672b8",
+      "lines": 61,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonBudget.lean": {
+      "sha256": "e54191fb8507792d03fb95255cc489834f7f3a13f2ea7b09184cd57be5a4e500",
+      "lines": 81,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonCode.lean": {
+      "sha256": "ae1b071921736cbb2354a1bce835c8d3fe85c199fe68a092043ed360468bde34",
+      "lines": 119,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonConditional.lean": {
+      "sha256": "43ae064ba44e533b07d9a67b28842bc73a11cfed8b7e12bd4020242b142ef5d7",
+      "lines": 85,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonCounting.lean": {
+      "sha256": "f56c59d0a0e3ac059fdac88242c3fcc13b5da6703859fae12f3cc9987652caa0",
+      "lines": 132,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonDeletion.lean": {
+      "sha256": "982e6f39eb4eba9ab9fbee4dfe902c3ad675f12729ae35a4ceafc8d36df0be2f",
+      "lines": 71,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonDensityUnique.lean": {
+      "sha256": "a19530d33d05819654398e9001ea73c360d2f169ce1771935cf4931db674d243",
+      "lines": 146,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonDiffuse.lean": {
+      "sha256": "d629385a18719e8b2902e946507254289742752f65e8183e397c0b95fa2c1d8b",
+      "lines": 134,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper3Full/PoissonEarliest.lean": {
+      "sha256": "95cb9a9f4119a52aba7091fb68a046a9a235353c56d48738ff49b3f61506f67d",
+      "lines": 228,
+      "axiomPrints": 18
+    },
+    "Pilot/Paper3Full/PoissonEdgeProduct.lean": {
+      "sha256": "bac943c242063433cd864909fe22cc0238b63a473a77ae326858b3fb36f840e4",
+      "lines": 174,
+      "axiomPrints": 16
+    },
+    "Pilot/Paper3Full/PoissonEdges.lean": {
+      "sha256": "54f17539b44032b850117eb7149f98f1f9c30e468eb012ad94e49e05b41dc8e4",
+      "lines": 176,
+      "axiomPrints": 15
+    },
+    "Pilot/Paper3Full/PoissonExponent.lean": {
+      "sha256": "b0a7ea26da0aa855b63d8c07945e02323360ded443fe032a039845536ff46168",
+      "lines": 85,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonFactorial.lean": {
+      "sha256": "236d930d12436fbea76bb27522d7a7fcee5546c61552b005d11e668d389d9633",
+      "lines": 81,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonFiniteTime.lean": {
+      "sha256": "e1d46a54f4b6053f39aefb14a365adc82348e6631de77b582dc3ad66c83257f5",
+      "lines": 158,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonFunctional.lean": {
+      "sha256": "20b3eb746999789196781b0d36e4bcadf1f86018ca29eac202aa16c8ee55834a",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonGlobal.lean": {
+      "sha256": "7b47a05113ef12cd756984ff55cefc909d362264ac9dfe54a6837f05063c1167",
+      "lines": 49,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonGlobalPair.lean": {
+      "sha256": "4e64c4bb0d73a7e48e2cbba5069ca7ae35e09cd49299dbaf9fdafd39a94d7710",
+      "lines": 96,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonHardCore.lean": {
+      "sha256": "bbfb07ef733290f9325c123432f8bb283d8469c759ad1b38b53d35ee062a8258",
+      "lines": 57,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/PoissonInfiniteTime.lean": {
+      "sha256": "6a835c99c564127f50575fbb87fe880fb6fb40201e21055493d133ff7af9fea7",
+      "lines": 109,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonInsertion.lean": {
+      "sha256": "1f918b2b38d8b0f0707840978d104bb4763e747b50d18ae08f76c3a415f603a4",
+      "lines": 129,
+      "axiomPrints": 17
+    },
+    "Pilot/Paper3Full/PoissonLocal.lean": {
+      "sha256": "fc9e7f85c66e96b1e1d5c1f78b05d0e944afe16d95c642fb50ea619e8e6fc104",
+      "lines": 105,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonMarkIntegral.lean": {
+      "sha256": "83381cb3d6277751e21f5a4544419b5dbd088879ae7650e7e76ab7e8b63a95e1",
+      "lines": 53,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonMarkLaw.lean": {
+      "sha256": "dc7108f4f5be761af6429ea282a842ac9d73742655da95886d6fb778d984c15c",
+      "lines": 52,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonMarked.lean": {
+      "sha256": "99fea7667015e7806a1796340eb76689c464412bcbd32039b8872dad678018d2",
+      "lines": 89,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonMarkedSum.lean": {
+      "sha256": "dca419922aafaf2d8bde85482705a80c42d70c793cbacceb33c8010fc4a723fc",
+      "lines": 89,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonMeasure.lean": {
+      "sha256": "9b0a7ebf7fe3e89cc114a000dd5689ecb66a16d88b491d8880ffa1b45923ae1f",
+      "lines": 90,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonPair.lean": {
+      "sha256": "f4fc1998630c8a91333079da33fa68ff718790cab4f52fda5b8b0d9b76650e7c",
+      "lines": 83,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonPairDensity.lean": {
+      "sha256": "a414bdc8f22d392b3fa581a869386d1c3a8c25399af9f8858e4bcdc1f77cfb94",
+      "lines": 124,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonPartition.lean": {
+      "sha256": "ea6302751a0a0d2f2888d1edefd9f757b0ed6046b14896eeb7c2120fb1171392",
+      "lines": 112,
+      "axiomPrints": 19
+    },
+    "Pilot/Paper3Full/PoissonProduct.lean": {
+      "sha256": "35f803f63f3075f56f9568a1bdd33c4c978c7343e6021fbda8a6cb773d42aa86",
+      "lines": 91,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonProjection.lean": {
+      "sha256": "75726a7cd6d25a1cdaab815be123aeae3678b204d66d89cf22f282fade3ba5a9",
+      "lines": 68,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonRefresh.lean": {
+      "sha256": "c7c5d9f66afa28a6f0e32ea988fe602800aa9453ef9642dca619dcaa71763c58",
+      "lines": 74,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/PoissonRelabel.lean": {
+      "sha256": "9d200670e0cbc435f3a4c3390db41396b6a6b0fe993e0257f34216f1a550bf64",
+      "lines": 114,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper3Full/PoissonRetention.lean": {
+      "sha256": "e81d80110b7ac2a57956db3cd4fb96bb43e0dadf641451012e2e1d1c1241e7dd",
+      "lines": 39,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonSample.lean": {
+      "sha256": "5d187b3c66f76ceb8765c7ca7ae15ffc7a9467a4b225f809b35b733137f5b7db",
+      "lines": 77,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonSimple.lean": {
+      "sha256": "8f4c22ee40e2d29763fe74c8762f998920dc62a330b5c200e7493f4a36144dcd",
+      "lines": 137,
+      "axiomPrints": 14
+    },
+    "Pilot/Paper3Full/PoissonSlotSum.lean": {
+      "sha256": "3b2a3ba1776560e90870bae6ba3473d09c52d2c21c187b055d03fbfbf72a0f03",
+      "lines": 131,
+      "axiomPrints": 14
+    },
+    "Pilot/Paper3Full/PoissonSpatial.lean": {
+      "sha256": "5ba181ce2498d5c65cd960c09b74121b7f96eac1815f84c74c7a22e1fda9c72d",
+      "lines": 58,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonStep.lean": {
+      "sha256": "703f190f087223b72b123affce3b28c3dd2dc91405bb9427bf3e8d30dd4ee332",
+      "lines": 120,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper3Full/PoissonSweep.lean": {
+      "sha256": "74b273d548918945686ddac206955b72317aaad1fed1fc3cf4767e8587a0fc4e",
+      "lines": 130,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonSymmetry.lean": {
+      "sha256": "c31b94c512ad2b31ead9281deb2271423ed7ecc1a1b6414d55fc0974e5c22733",
+      "lines": 77,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonTime.lean": {
+      "sha256": "5400265b8cdf3f997c435de96450f3abad16966a5bdac87432c69abd771f1e8a",
+      "lines": 172,
+      "axiomPrints": 21
+    },
+    "Pilot/Paper3Full/PoissonTransfer.lean": {
+      "sha256": "a999967266dc33202da9013dd88699668a122bb1ba4a3071ca8f46ae5552d801",
+      "lines": 85,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonTransport.lean": {
+      "sha256": "46c5997aecf275c37896c6470ec05949a08c7dbce71ed9117664ecb90e319811",
+      "lines": 56,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper3Full/PoissonVoid.lean": {
+      "sha256": "4e16a980b5bcd408f4cde785f67cb492bdc65f771e2d1e5eb4f5ecc930e42e56",
+      "lines": 146,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonWeighted.lean": {
+      "sha256": "5d0fc004359b18a2abcfbdb4ff86bb04cd6dc139bfa64a207cf35853c7670e71",
+      "lines": 76,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonWindow.lean": {
+      "sha256": "bdcd404dd236b9dd288b0d926ce9419ebe700d5ad9517bcaea789ff2cc9f78b6",
+      "lines": 168,
+      "axiomPrints": 12
+    },
+    "Pilot/Paper3Full/WindowSupremum.lean": {
+      "sha256": "779b4a8fdca911444ff8e037c3020f1a034c1a853229b7aff8a043165f758a35",
+      "lines": 43,
+      "axiomPrints": 3
+    }
+  }
+}

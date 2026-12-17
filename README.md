@@ -1,23 +1,25 @@
 # Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation
 
-[Read the preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Bibliography](paper/refs.bib) · [Integer certificate](scripts/strictA.json)
+**Preprint revision · December 2026**
 
-**Version 1.0.0 · 16 December 2026**
+[Read the PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md) · [Integer certificate](scripts/strictA.json)
 
-How dense can a stationary simple process be if pairs at distance at most one are forbidden and the pair correlation equals one at all greater distances? The target second factorial measure is exactly $\rho^2 \mathbf 1_{\{|x-y|>1\}}\,dx\,dy$, with no mass at contact. Higher correlations are unrestricted. We use $V_d=|B_d(0,1)|$, $\eta=\rho V_d$ and $\phi=2^{-d}\eta$. The unrestricted supremum is $\eta_d^*$.
+The continuum hard-core step pair correlation is realizable at normalized intensity $\eta=0.52536$ in every dimension, at $0.63358$ in dimension two, and at $0.60371$ in dimension three. On the line, the unrestricted unnormalized intensity satisfies $\rho_*<0.498248833196225$. The moments on $433$ bins already exclude intensity $1/2$.
 
-| Result | Claim | Scope |
-| --- | --- | --- |
-| Theorem 1 | $\eta_d^*\ge 0.52536$, with $0.63358$ in dimension two and $0.60371$ in dimension three | All dimensions, exact Poisson thinning construction |
-| Proposition 2 | $L_d^{\mathrm{FPS}} < 0.524$ for $d\ge2$, with limit $1/e$ | The optimized Fernández–Procacci–Scoppola sufficient criterion alone |
-| Theorem 3 | $U_d=c_*+H_0m_0(1-m_0)^2 A_d+O((4/(3\sqrt3))^d)$, where $c_*\approx0.52537522$ | Optimal within the independent blocking class $\mathcal M_d$ |
-| Theorem 4 | $\rho_*\le (1-\delta_*)/2<0.498248833196225$ and $\eta_1^*<0.99649766639245$ | Every stationary realization on the line |
+The target second factorial measure is $\rho^2\mathbf 1_{\{|x-y|>1\}}\,dx\,dy$. Here $\eta=\rho V_d$ with $V_d=|B_d(0,1)|$, and $\eta_d^*$ is the supremum over stationary simple realizations.
 
-The model optimum $U_d$ is a lower bound on $\eta_d^*$. The comparison in Proposition 2 leaves the critical density of Shearer's process open in higher dimensions. Kuna, Lebowitz and Speer already discussed improvements over $1/e$ and outlined the strict one-dimensional obstruction. The paper gives a quantitative comparison and an explicit separating polynomial.
+| Result | Statement |
+| --- | --- |
+| Theorem 1 | A fixed mass budget and monotone iteration give an isotropic Poisson blocking realization with exact first and second factorial moments. |
+| Proposition 2 | The optimized Fernández–Procacci–Scoppola sufficient criterion is below $0.524$ for $d\ge2$ and converges to $1/e$. |
+| Theorem 3 | The optimum $U_d$ in the independent Poisson blocking class is $c_*+H_0m_0(1-m_0)^2 A_d+O((4/(3\sqrt3))^d)$, with $0.5253752166<c_*<0.5253752167$. |
+| Theorem 4 | Taking the supremum over all stationary realizations on the line gives $\rho_*\le(1-\delta_*)/2<0.498248833196225$ and $\eta_1^*<0.99649766639245$. The finite inequality holds for every window of $N\ge66$ bins with the target moments. |
 
-> **AI-assisted research disclosure.** Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.
+## Formal proofs
 
-## Reproduce the checks
+The [Lean 4.19.0 / Mathlib4 v4.19.0 project](formalization/README.md) contains the declarations for all three theorems and the FPS proposition, with their transitive source dependencies. The proof index covers the actual Poisson construction, the feasible class, and the exact finite-window certificate and line limit.
+
+## Reproduce the finite checks
 
 Use Python 3.9 or later and Lean **4.19.0** with Lake. Only the Python and Lean standard libraries are used. No additional packages or remote data are required once the toolchain is installed. Run from the extracted archive root with Lean and Lake on your PATH.
 
@@ -35,15 +37,7 @@ The command runs the arithmetic checks and compiles the five Lean modules in a f
 
 ## Verification scope
 
-| Files | Executable checks | Mathematical arguments in the paper |
-| --- | --- | --- |
-| [EuclidA](lean/TwoPoint/EuclidA.lean) | Integer mass iteration under a supplied update bound, compensation and three rational budgets | Poisson construction, Mecke identities, real-variable estimates, existence of a fixed point |
-| [Law](lean/TwoPoint/Law.lean), [OrderA](lean/TwoPoint/OrderA.lean), [BandA](lean/TwoPoint/BandA.lean) | Finite sums, eleven fourth roots of unity, prefix comparison, separation given shift balance and successor invariance | Associating rows to words and proving the shifts and permutations |
-| [LineA](lean/TwoPoint/LineA.lean) | Conditional polynomial implications, rational comparisons, seam arithmetic and scaled deficit | Binning, expected coefficients for general real probabilities and the limit in window size |
-| [stepA.py](scripts/stepA.py), [fps.py](scripts/fps.py) | Rational bounds for logarithms, overlaps, the three budgets, the FPS comparison and the limiting optimum | Monotonicity in dimension, sharp Young bounds, asymptotic optimization |
-| [strictA.py](scripts/strictA.py) | Reconstructs all 62 lag coefficients and checks the JSON, window expectations, root bracket and 925 sample words | The pointwise proof for every binary word |
-
-Lean checks all 45 named theorems. The audit permits only `propext`, `Classical.choice` and `Quot.sound` in their dependencies. The proofs of the continuous point process theorems are in the preprint.
+The [finite Lean log](lean/logs/axioms.txt) reports the axiom dependencies of the 45 finite certificates. The [Python checks](scripts) evaluate the budgets and root brackets, rebuild the 62 lag coefficients and check sample words.
 
 For the finite certificate take $N\ge66$, $p=\rho/3$ and $\delta=1-6p$. The target moments give
 
@@ -51,7 +45,7 @@ $$
 36\,\mathbb E\mathcal F_N=N(73150\delta^2+14020\delta-50)+21630(1-\delta)^2.
 $$
 
-The polynomial is nonnegative on every binary word. The seam term counts all overlapping windows. At $\rho=1/2$ the prescribed moments would give $\mathbb E\mathcal F_{512}=-1985/18$ and $\mathbb E\mathcal F_{433}=-5/9$. Both exclude the endpoint.
+The quadratic functional $\mathcal F_N$ is nonnegative on every binary word. The seam term accounts for pairs that cross the cyclic boundary. At $\rho=1/2$ the prescribed moments would give $\mathbb E\mathcal F_{512}=-1985/18$ and $\mathbb E\mathcal F_{433}=-5/9$. Both exclude the endpoint.
 
 ## Build the preprint
 
@@ -66,8 +60,10 @@ Tectonic may fetch standard TeX resources on a first build. For TeX Live, run `p
 
 ## Citation and release
 
+The citation file and tag below identify the prior v1.0.0 release. Cite the repository and the revision commit when referring to this draft.
+
 > foundanotusedname (2026). *Quantitative Realizability Bounds for the Continuum Hard-Core Step Pair Correlation*. [Version 1.0.0](https://github.com/foundanotusedname/paper3-hardcore-step-bounds/releases/tag/v1.0.0). [GitHub repository](https://github.com/foundanotusedname/paper3-hardcore-step-bounds).
 
-See [CITATION.cff](CITATION.cff) for machine-readable citation information and [.zenodo.json](.zenodo.json) for the preprint metadata. Running `python -X utf8 -B reproduce.py --package` verifies the code and recreates `release_v1.zip` with the current PDF and an explicit list of source and log files. The archive itself is excluded from version control.
+See [CITATION.cff](CITATION.cff) for machine-readable citation information and [.zenodo.json](.zenodo.json) for the preprint metadata. The Git revision contains the manuscript, the finite checks, and the complete source dependencies for its indexed Lean declarations.
 
 The [license](LICENSE) covers code under MIT and the manuscript under CC BY 4.0.

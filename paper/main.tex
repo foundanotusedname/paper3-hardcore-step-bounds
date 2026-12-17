@@ -21,39 +21,59 @@
 \title{\bfseries Quantitative Realizability Bounds for the\\
 Continuum Hard-Core Step Pair Correlation}
 \author{foundanotusedname}
-\date{\small Preprint \enspace $\cdot$ \enspace v1.0.0 \enspace $\cdot$ \enspace 16 December 2026}
+\date{\small Preprint revision \enspace $\cdot$ \enspace December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We construct stationary simple point processes whose pair correlation
-vanishes at separation at most one and equals one beyond it. Writing
-$\eta$ for the intensity times the volume of the unit ball, the construction
-attains $\eta=0.52536$ in every dimension, $0.63358$ in the plane and
-$0.60371$ in three dimensions. The uniform bound exceeds the optimized
-Fern\'andez--Procacci--Scoppola sufficient criterion in every dimension
-at least two. We determine a spatial blocking probability by monotone
-iteration with a fixed mass constraint. Within a class of independent
-Poisson blocking models we identify the limiting optimum
-$0.5253752166\ldots$ and its first geometric correction.
-On the line an integer quadratic inequality for binary words gives the
-unrestricted intensity bound $\rho_*<0.498248833196225$. It also
-excludes intensity $1/2$ using only the moments of $433$ contiguous bins.
+The continuum hard-core step pair correlation is realizable at
+normalized intensity $\eta=0.52536$ in every dimension, at
+$0.63358$ in dimension two and at $0.60371$ in dimension three.
+Here $\eta$ is the intensity times the unit-ball volume. The
+dimension-uniform bound exceeds the optimized
+Fern\'andez--Procacci--Scoppola sufficient criterion in every
+$d\ge2$. We construct the processes by independent blocking of
+Poisson proposals. A fixed mass budget gives a kernel whose direct
+blocking exactly compensates for shared blockers. In this class
+the optimum has a limit $c_*\in(0.5253752166,0.5253752167)$ and a
+first correction proportional to the mean overlap of two unit
+balls at a displacement uniform in the unit ball. On the line,
+the supremum of intensities over all stationary realizations
+satisfies $\rho_*<0.498248833196225$. The first two moments on
+$433$ consecutive bins already exclude intensity $1/2$.
+Lean 4 with Mathlib verifies the construction, comparison, class
+optimum and line obstruction.
 \end{abstract}
 
 \noindent\textbf{Keywords}\quad Point processes, pair correlation, hard spheres,
 Mat\'ern thinning, truncated moments.
 
-\section{Introduction and results}
+\section{Introduction and main results}
 
-A hard core excludes close pairs. Requiring \emph{exact} decorrelation at
-every larger separation is a second, independent restriction. For example,
-two proposals in a sequential thinning may have many potential blockers in
-common. Even when neither can delete the other, survival of the first then
-increases the conditional probability of survival of the second. We
-compensate for this effect by allowing direct deletion outside the core.
-This leads to a nonlinear integral equation in which the strength of the
-compensation depends on the unknown kernel itself.
+We obtain an all-dimensional lower bound of $0.52536$ for the
+supremum of normalized intensities for the hard-core step
+pair correlation. In dimensions two and three the construction
+gives $0.63358$ and $0.60371$, respectively. On the line a finite
+quadratic inequality yields the universal bound
+$\rho_*<0.498248833196225$ on unnormalized intensity. Its
+$433$-bin instance already rules out intensity $1/2$.
+
+The construction uses independent blocking of time-marked Poisson
+proposals. When two proposals share a possible blocker, the
+probability that they both survive is increased. We set the
+direct blocking probability at each separation to compensate
+for this increase. With a fixed bound on the integral of the
+blocking kernel, monotone iteration solves the resulting
+convolution equation. An independent acceptance test fixes the
+intensity and preserves the exact second factorial moment measure.
+
+The same blocking equation characterizes the optimum inside the
+independent blocking class. Its leading large-dimensional
+correction is proportional to a unit-ball overlap probability.
+A separate comparison uses the exact coefficients of the
+optimized Fern\'andez--Procacci--Scoppola sufficient criterion.
+The upper bound on the line uses only the prescribed first and
+second moments and applies to all stationary realizations.
 
 Fix $d\ge 1$. Put $K=B_d(0,1)$, the closed unit ball in $\R^d$,
 $J=\ind_K$ and $V_d=|K|$. A realization at intensity $\rho>0$ is a
@@ -62,12 +82,13 @@ stationary simple point process $\xi$ on $\R^d$ with
  \E\xi(dx)=\rho\,dx,\qquad
  \alpha^{(2)}(dx\,dy)=\rho^2\ind_{\{|x-y|>1\}}\,dx\,dy .
 \end{equation}
-Here $\alpha^{(2)}$ counts ordered pairs of distinct points in expectation.
-In particular there is no singular contribution at contact.
-Higher moments are free. Write
+Here $\alpha^{(2)}$ counts ordered pairs of distinct points in
+expectation. Equation~\eqref{eq:step} specifies an absolutely
+continuous factorial measure including at contact, and the
+realization may have any higher moments consistent with it. Write
 \[
  \eta=\rho V_d,\qquad \phi=2^{-d}\eta,\qquad
- \eta_d^*=\sup\{\rho V_d:\eqref{eq:step}\text{ is realizable}\}.
+ \eta_d^*=\sup\{\rho V_d:\text{the step law is realizable at }\rho\}.
 \]
 Thus $\phi$ is the packing fraction for balls of diameter one. On the
 line $V_1=2$, $\phi=\rho$ and $\rho_*=\eta_1^*/2$.
@@ -78,7 +99,7 @@ Independent thinning realizes every lower positive intensity. For a cube $W$,
 Dividing by $|W|$ and taking growing cubes gives $\eta_d^*\le1$ by
 dominated convergence.
 
-\subsection{Four quantitative bounds}
+\subsection{Construction and comparison}
 
 Define the overlap average
 \[
@@ -123,12 +144,12 @@ For all $d\ge2$,
  L_d^{\FPS}\le\frac{1}{1+\sqrt{2q_d}}
  \le\frac{1}{1+\sqrt{3\sqrt3/(2\pi)}}<0.524<0.52536 .
 \]
-Moreover $L_d^{\FPS}\to 1/e$. These upper bounds concern the output of
-\eqref{eq:fps} alone. They impose no upper bound on the true critical
-density of Shearer's process or on $\eta_d^*$.
+Moreover $L_d^{\FPS}\to 1/e$.
 \end{proposition}
 
-Our optimization concerns a specific class $\clM_d$. Start with proposals
+\subsection{Optimum for independent Poisson blocking}
+
+To define the class $\clM_d$, start with proposals
 of a Poisson process of intensity $dx\,dt$ on $\R^d\times[0,\infty)$.
 Fix a measurable even integrable function $b:\R^d\to[0,1]$ and a
 measurable function $p:[0,\infty)\to[0,1]$. Each earlier proposal blocks
@@ -139,7 +160,7 @@ participates, including those that fail their own tests. The kernel
 is fixed in time. Project survivors to space, retaining models of finite
 positive intensity. Write
 \[
- U_d=\sup\{\rho V_d:\text{a model in }\clM_d\text{ satisfies }\eqref{eq:step}\},
+ U_d=\sup\{\rho V_d:\clM_d\text{ realizes the step law at }\rho\},
  \quad P_d=\max_{0\le H\le1} H R(m(H),A_d),\quad
  \kappa=\frac{4}{3\sqrt3}.
 \]
@@ -160,9 +181,10 @@ and $c_*=H_0(1-m_0)$. As $d\to\infty$,
 \end{align*}
 \end{theorem}
 
-We have $U_d\le\eta_d^*$. The theorem gives no converse inequality.
-For example, a rule in which only accepted proposals can block future
-ones lies outside the specified mechanism.
+Every admissible model in $\clM_d$ realizes the step law, so
+$U_d\le\eta_d^*$.
+
+\subsection{Unrestricted upper bound in dimension one}
 
 \begin{theorem}[Uniform obstruction on the line]\label{thm:line}
 Put
@@ -175,74 +197,72 @@ Over all stationary simple point processes satisfying \eqref{eq:step},
  \rho_*\le\frac{1-\delta_*}{2}<0.498248833196225,\qquad
  \eta_1^*\le 1-\delta_*<0.99649766639245 .
 \]
-For every $N\ge66$, even a law on $N$ consecutive bins of width $1/3$
-with just the prescribed first and second moments must obey
+For every $N\ge66$, any law on $N$ consecutive bins of width $1/3$
+with the first and second moments in \eqref{eq:bins} must obey
 \begin{equation}\label{eq:finite}
  N P(\delta)+21630(1-\delta)^2\ge0,\qquad \delta=1-2\rho .
 \end{equation}
 \end{theorem}
 
-\subsection{Earlier results and scope}
+\subsection{Relation to earlier work}
 
+\paragraph{Sufficient conditions.}
 The product prescription for higher correlations goes back to
-Ambartzumian and Sukiasian \cite{AS91}. The sufficient condition of
-Kuna, Lebowitz and Speer (KLS) \cite[Theorem~3.1]{KLS07} gives the
-range $\eta\le1/e$ for the step. Frommer's 2025 Kirkwood closure
-bound \cite[eq.~(2.21) and Theorem~3.1]{F25} gives the same scale for
-a purely repulsive hard core. KLS already explained in
-Appendix~A after (A.2) how to improve $1/e$ at fixed dimension.
-Indeed $C_d(1)\le e-A_d/2<e$. The two-dimensional estimate $0.5107$
-in \cite{FPS07} uses Monte Carlo values for higher coefficients.
-The 2020 analysis of Fern\'andez and Nguyen Tong Xuan
-\cite[Application~3.10 in the preprint]{FN20} also exploits the
-geometry of $C_d$. Proposition~\ref{prop:fps} compares against the
-entire optimization with exact coefficients.
+Ambartzumian and Sukiasian \cite{AS91}. The general condition of
+Kuna, Lebowitz and Speer \cite[Theorem~3.1]{KLS07} gives
+$\eta\le 1/e$ for the hard-core step, the scale also obtained for
+a repulsive hard core by Frommer \cite[eq.~(2.21) and Theorem~3.1]{F25}.
+Kuna, Lebowitz and Speer discuss a fixed-dimensional improvement
+in Appendix~A after (A.2). In the notation of \eqref{eq:fps},
+$C_d(1)\le e-A_d/2<e$. Fern\'andez, Procacci and Scoppola
+\cite{FPS07} report the two-dimensional estimate $0.5107$
+using Monte Carlo coefficients. Fern\'andez and Nguyen Tong Xuan
+\cite[Application~3.10 in the preprint]{FN20} also use the
+geometry in this criterion. Proposition~\ref{prop:fps} bounds
+the optimized sufficient criterion with the exact coefficients.
 
-To see how the analyticity criterion gives a point process, take
-$\rho V_d<L_d^{\FPS}$. For every bounded region $\Lambda$, the
-absolutely convergent series for the logarithm of the hard-sphere
-partition function $Z_\Lambda$ in \cite{FPS07} applies on a disc
-about zero containing $-\rho$. The exponential of that series agrees
-with $Z_\Lambda$ near zero and hence throughout the disc. The real
-coefficients give $Z_\Lambda(-\rho)>0$. The same integral bounds
-apply to bounded Borel sets by restricting the integrations.
-Hofer-Temmel's continuum result, revised in 2016
-\cite[Theorem~3 in the preprint]{HT16}, then gives Shearer's process.
-Uniqueness for a given intensity measure yields stationarity, and its
-factorial moment formula gives \eqref{eq:step} including the absence
-of contact mass. Thus taking a supremum is sufficient for the comparison.
+For $\rho V_d<L_d^{\FPS}$, the absolutely convergent series of
+\cite{FPS07} for the logarithm of the hard-sphere partition function
+$Z_\Lambda$ agrees with it near zero after exponentiation, and
+therefore throughout a disc containing $-\rho$. The series has
+real coefficients, giving $Z_\Lambda(-\rho)>0$. Restricting the
+integrations gives the same estimate for bounded Borel regions.
+The continuum criterion of Hofer-Temmel
+\cite[Theorem~3 in the 2016 preprint]{HT16} then supplies Shearer's
+process. Its factorial moment formula gives \eqref{eq:step}, and
+uniqueness for the intensity measure gives stationarity.
 
-The forward calculation in Section~\ref{sec:lower} uses two established
-ideas. Torquato and Stillinger \cite{TS06} calculated shared blocking for
-ghost random sequential addition, including finite times. With $b=J$
-and $p\equiv1$, their saturated model attains $\eta=1$ with
-$g_2(h)=2/(2-(J*J)(h)/V_d)>1$ when $1<|h|<2$.
-Teichmann, Ballani and van den Boogaart \cite{TB13} developed
-distance-dependent Mat\'ern deletion and corresponding moment
-formulas. Our inverse problem requires the direct blocking probability
-to cancel the shared effect at every displacement. A fixed integral
-budget lets us solve that equation and then adjust survival probabilities
-without changing the pair correlation.
+\paragraph{Poisson blocking.}
+Torquato and Stillinger \cite{TS06} computed the shared-blocking
+contribution for ghost random sequential addition. With $b=J$
+and $p\equiv1$, the saturated model has $\eta=1$ and
+$g_2(h)=2/(2-(J*J)(h)/V_d)$ for $1<|h|<2$. Teichmann,
+Ballani and van den Boogaart \cite{TB13} derived moment formulas
+for distance-dependent Mat\'ern deletion. We use the shared-blocking
+term in an inverse equation and solve for the deletion kernel so
+that $g_2(h)=1$ for every separation outside the core.
 
-On the line Costin and Lebowitz \cite{CL04} and Hofer-Temmel's
-one-dimensional analysis \cite{HT15} give the threshold $\rho=1/e$
-in the renewal and Shearer settings, respectively. KLS
-\cite[Appendix~A]{KLS07} report a construction of Caglioti, Kuna,
-Lebowitz and Speer \cite{CKLS06} attaining $\rho=0.395$, or
-$\eta=0.790$. This already exceeds our uniform lower bound in dimension
-one. The 2022 numerical inversion by Wang, Stillinger and Torquato
-\cite{WST22} reports a fit at $\phi=0.49$ on the line with error
-$E=0.040$, and numerical evidence up to $2^{-d}$ in dimensions two and
-three. Exact factorial moment identities require separate proofs.
-
-KLS \cite[Appendix~A, after (A.8)]{KLS07} already outlined strict
-inequality $\rho_*<1/2$ via binning and phases, referring for details
-to work in preparation. Their later hard-core criterion
-\cite[Theorem~3.4]{KLS11} uses nonnegative quadratic functionals.
-Here we give a specific functional, derive its value for a finite
-interval including all boundary terms, and extract a numerical gap.
+\paragraph{The line.}
+The renewal and Shearer settings have the threshold $\rho=1/e$
+\cite{CL04,HT15}. Kuna, Lebowitz and Speer
+\cite[Appendix~A]{KLS07} report a construction from
+\cite{CKLS06} attaining $\rho=0.395$ or $\eta=0.790$. Wang,
+Stillinger and Torquato \cite{WST22} report a numerical fit at
+$\phi=0.49$ with error $E=0.040$ and numerical evidence up to
+$2^{-d}$ in dimensions two and three. Kuna, Lebowitz and Speer
+\cite[Appendix~A, after (A.8)]{KLS07} already outline the strict
+bound $\rho_*<1/2$ via binning and phase constraints. Their
+general hard-core criterion \cite[Theorem~3.4]{KLS11} uses
+nonnegative quadratic functionals. Theorem~\ref{thm:line} supplies
+an explicit functional, evaluates it on finite intervals including
+the cyclic seam, and quantifies the intensity gap.
 
 \section{A fixed integral budget for independent blocking}\label{sec:lower}
+
+The pair survival probability factors into direct blocking and a
+term depending on overlap of the two sets of potential blockers.
+We derive that term for general kernels, then solve for a kernel
+at a prescribed budget.
 
 \subsection{Two inserted proposals}
 
@@ -310,6 +330,7 @@ by $e^M$, and monotonicity is immediate.
 
 \subsection{The inverse equation}
 
+The budget in \eqref{eq:budget} bounds the mass of every iterate.
 Fix $B=V_d/r$ throughout the iteration
 \begin{equation}\label{eq:iter}
  b_0=J,\qquad b_{j+1}=J+(1-J)F_T((b_j*b_j)/B).
@@ -395,6 +416,9 @@ These rational comparisons complete Theorem~\ref{thm:lower}.
 
 \section{The optimized cluster criterion}
 
+The two-point coefficient controls the maximum in every dimension,
+and the full coefficient sequence controls its limit.
+
 \begin{proof}[Proof of Proposition~\ref{prop:fps}]
 Discard all terms of degree at least three in $C_d$. Maximizing the
 resulting ratio at $a=\sqrt{2/q_d}$ gives
@@ -426,6 +450,11 @@ The limiting maximum is $\max_{a>0}ae^{-a}=1/e$.
 
 \section{Optimization within the independent blocking class}\label{sec:optimal}
 
+The earliest admissible acceptance times give a feasible kernel
+at any intensity realized in the class. This reduces the class
+optimum to the feasibility of the budgeted iteration and permits
+comparison with the explicit budget in Theorem~\ref{thm:lower}.
+
 \subsection{The earliest admissible times}
 
 Let $\mathcal D_d$ be the set of $(H,r)\in(0,1]^2$ for which every
@@ -434,10 +463,9 @@ at its first failure. We claim that
 \begin{equation}\label{eq:criterion}
  U_d=\sup_{(H,r)\in\mathcal D_d} Hr .
 \end{equation}
-For a passing pair, the construction following \eqref{eq:mass} applies.
-Decreasing $r$ only increases the denominator $B$ and decreases each
-iterate by comparison. A finite number of successful steps alone gives
-no sufficiency conclusion.
+For any pair passing every step, the construction following
+\eqref{eq:mass} applies. At fixed $H$, decreasing $r$ increases
+the denominator $B$ and decreases the iterates by order comparison.
 
 Conversely, consider any realization in $\clM_d$ with kernel $b^\circ$
 and set $B=\int b^\circ$. At $B=0$ independent thinning gives a Poisson
@@ -584,6 +612,12 @@ Theorem~\ref{thm:model}.
 
 \section{An integer quadratic obstruction on the line}\label{sec:line}
 
+Bin counts give a binary word with explicitly prescribed first and
+second moments. We prove a pointwise quadratic inequality on its
+cyclic extension and evaluate the expectation under the ordinary
+bin moments. The seam contributes an explicit finite-size term,
+and division by the interval length gives the unrestricted bound.
+
 \subsection{Binning and the quadratic functional}
 
 Take $I_i=[i/3,(i+1)/3)$ and $X_i=\xi(I_i)$. The within-bin second
@@ -726,64 +760,31 @@ $0.00350233360755<\delta_*<0.00350233360756$.
 The resulting upper bound holds uniformly over all realizations and
 thus for the supremum. This proves Theorem~\ref{thm:line}.
 
-\section{Verification Scope}
+\section{Formalization and reproducibility}
 
-The arguments above prove the continuous statements. The accompanying
-Lean 4.19.0 development uses only the standard library and checks
-integer implications occurring in those arguments. The five modules
-contain 45 named theorems. Their dependency reports involve only
-\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
-Table~\ref{tab:scope} identifies the hypotheses supplied by the
-mathematical arguments.
+Lean 4.19.0 with Mathlib4 v4.19.0 checks
+Theorems~\ref{thm:lower}, \ref{thm:model} and \ref{thm:line}, and
+Proposition~\ref{prop:fps}. The construction formalizes the
+time-marked Poisson proposals, independent labels and the surviving
+point measure, including the intensity and the full second factorial
+measure. The class optimization formalizes both directions of
+\eqref{eq:criterion}. Its formal energy estimate uses ball fillings
+and squared ball-cap integrals to obtain the error bound in
+Theorem~\ref{thm:model}. The finite-window proof uses the stated
+moments of bin counts, including the coefficient $21630$ and
+the limit yielding $\delta_*$.
 
-\begin{table}[ht]
-\centering\small
-\caption{Scope of the independent checks.}\label{tab:scope}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{0.19\linewidth}p{0.355\linewidth}p{0.38\linewidth}@{}}
-\toprule
-\raggedright Component &\raggedright Checked by computation &\raggedright Established in the text \tabularnewline
-\midrule
-\raggedright \texttt{EuclidA} &\raggedright
-Integer budget propagation given the one-step inequality,
-\raggedright compensation identities and the three rational budgets &\raggedright
-Poisson marking, moment formulas, real convolution bounds,
-the fixed point and the class optimum \tabularnewline
-\raggedright \texttt{Law}, \texttt{OrderA}, \texttt{BandA} &\raggedright
-Finite integer sums, the eleven-phase inequality, prefix errors
-\raggedright and separation under balance and invariance &\raggedright
-Constructing rows from a cyclic word and proving the required
-permutation and shift identities \tabularnewline
-\raggedright \texttt{LineA} &\raggedright
-Conditional polynomial obstruction, rational gap comparisons,
-\raggedright seam arithmetic and the scaled deficit at 512 bins &\raggedright
-Continuous binning, averaging under an arbitrary finite law,
-lag multiplicities and passage to the limit \tabularnewline
-\raggedright Python fractions &\raggedright
-Logarithm and overlap bounds, the FPS comparison constants,
-\raggedright the optimizer and root brackets, and all lag coefficients &\raggedright
-Dimension ordering, analytic optimization, sharp Young estimates
-and the proof for every word \tabularnewline
-\bottomrule
-\end{tabular}
-\end{table}
-
-For the finite separation argument, each origin contributes a row of
-unit weight. Its fields are occupancy, the sequence of phases, the
-interior count and the right endpoint bit. Empty origins allow arbitrary
-phases. The odd window length supplies the zero increment required in
-an occupied row with occupied endpoint. The two required identities
-are the cyclic shift of the deficit and the successor permutation in
-Lemma~\ref{lem:word}. Applying the resulting inequality word by word
-allows averaging with any real probabilities. No rational approximation
-of the input law is needed. The Lean rational comparison for the global
-gap gives $\delta>35023336/10^{10}$ for rational data satisfying the
-polynomial hypothesis. Exact fraction arithmetic gives the finer
-bracket above. The separate test of 925 sample words checks the
-implementation of the expansion.
+The repository records each Lean declaration and its dependencies.
+The audited declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The Python checks regenerate the rational budget comparisons,
+the root brackets and all $62$ lag coefficients in \eqref{eq:lags}.
 
 \medskip
-\noindent\textbf{AI-assisted research disclosure.} Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.
+\noindent\textbf{AI-assisted research disclosure.}
+Under the author's direction, large language model agents assisted
+with mathematical exploration, proof drafting, literature auditing,
+manuscript revision, and generation of Lean and Python code.
 
 \begingroup
 \small
