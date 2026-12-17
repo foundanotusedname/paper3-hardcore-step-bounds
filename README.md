@@ -4,7 +4,7 @@
 
 The shared Two-Point Realizability repository hosts the maintained manuscript and Lean project. This repository archives individual releases for the paper's Zenodo record.
 
-[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/hardcore-step-bounds) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394)
+[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/hardcore-step-bounds) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/hardcore-step-bounds) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334368) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257394)
 
 [Read the PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md) · [Integer certificate](scripts/strictA.json)
 
